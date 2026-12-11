@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EZPack R</title>
-<!-- EZPACK_R_VERSION=1.0.0 -->
+<!-- EZPACK_R_VERSION=1.1.0 -->
 <style>
 :root{--hat:#432c1f;--face:#b97a57;--cream:#eee2b0;--bg:#12151c;--card:#1d222d;--ac:#4fc3f7;--t:#eee;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0 0 30px;background:var(--bg);color:var(--t);font:16px system-ui,sans-serif;text-align:center}
@@ -55,17 +55,33 @@ h1{margin:14px 0 0;font-size:26px;letter-spacing:.5px}
 canvas{background:#0c0f14;border:2px solid #333;border-radius:8px;max-width:100%}
 select,input[type=number]{background:var(--card);color:var(--t);border:1px solid #444;border-radius:8px;padding:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.wrap{display:flex;gap:22px;justify-content:center;align-items:flex-start;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:0 12px}
+#L{flex:1 1 430px;min-width:0}#U{flex:0 1 390px;width:100%;margin-top:12px}
+.win{background:#ececec;color:#111;border:1px solid #777;border-radius:8px;overflow:hidden;text-align:left;box-shadow:0 8px 30px #0008}
+.wt{background:linear-gradient(#3b6fb6,#22457a);color:#fff;padding:7px 10px;font-size:13px;display:flex;justify-content:space-between}
+.wb{padding:12px;display:grid;gap:10px}
+.wb input{width:100%;background:#fff;color:#111;border:1px solid #999;border-radius:4px;padding:6px}
+.go{background:#e1e1e1;color:#111;border:1px solid #888;border-radius:4px;padding:8px;font:inherit;cursor:pointer}.go:hover{background:#d5e6f8;border-color:#3b6fb6}
+.cl{background:#0c0c0c;color:#ddd;font:12px/1.5 Consolas,"Courier New",monospace;padding:8px;border-radius:4px;max-height:210px;overflow:auto}
+.lgd{display:grid;grid-template-columns:1fr;gap:2px}
+.lR b,.oR{color:#4caf50}.lS b,.oS{color:#9aa5b1}.lU b,.oU{color:#4fc3f7}.lL b,.oL{color:#f2b134}.lE b,.oE{color:#ef5350}.lFINISH b,.oFINISH{color:#69f0ae}.l123W b,.o123W{color:#ffca28}
+#ov{position:fixed;inset:0;z-index:100;background:#080b10f2;display:flex;align-items:center;justify-content:center;padding:16px}#ov[hidden]{display:none}
+.oc{width:min(560px,100%);text-align:left}.oc h2{margin:0}
+#ob{font:700 40px/1 Consolas,monospace;border:4px solid currentColor;display:inline-block;padding:10px 18px;border-radius:12px;margin:12px 0}
+.pb{height:10px;background:#2a303c;border-radius:6px;overflow:hidden;margin-bottom:12px}.pb i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+#ol{max-height:40vh;overflow:auto;background:#0c0c0c;padding:10px;border-radius:8px;font:13px/1.6 Consolas,monospace}#oa{margin-top:12px}
 </style></head><body>
 <h1>EZPack R</h1>
-<div class="bot" id="bot" data-x="1">
+<div class="wrap"><div id="L"><div class="bot" id="bot" data-x="1">
 <div class="face"></div><div class="str"></div><div class="hat"></div>
 <div class="vis"><i class="e l"></i><i class="e r"></i><i class="tear"></i><i class="mo"></i><i class="grin"></i></div>
 <div class="cc"><i class="cb"></i><i class="ca l"></i><i class="ca r"></i><i class="ck l"></i><i class="ck r"></i><i class="cg"></i></div>
 </div>
 <div id="say"></div><div id="tabs"></div>
-<div id="p0"></div><div id="p1" hidden><div id="gm"></div><div id="game"></div></div><div id="p2" hidden></div>
+<div id="p0"></div><div id="p1" hidden><div id="gm"></div><div id="game"></div></div><div id="p2" hidden></div></div><aside id="U"></aside></div>
+<div id="ov" hidden><div class="oc"><h2 id="ot"></h2><div id="ob"></div><div class="pb"><i id="bar"></i></div><div id="ol"></div><div id="oa"></div></div></div>
 <script>
-const V="1.0.0",NM={es:"Español",en:"English",pt:"Português",fr:"Français",de:"Deutsch"};
+const V="1.1.0",NM={es:"Español",en:"English",pt:"Português",fr:"Français",de:"Deutsch"};
 const T={
 es:{tabs:["Expresiones","Juegos","Ajustes"],ex:["Normal","Sueño","Enojado","Triste","Furioso","Aburrido","Mareado","Feliz","Sonrisa","Risa y llanto"],cc:"Claude Code ✨",g:["Adivinanzas","Gato","Snake","Número"],hi:"¡Hola! Soy EZPack R",ok:"¡Correcto!",no:"Incorrecto",win:"¡Ganaste!",lose:"Gané yo",draw:"Empate",over:"Fin",up:"Más alto",dn:"Más bajo",again:"Otra vez",auto:"Expresiones automáticas",snd:"Sonido",spd:"Velocidad de Snake",sp:["Lenta","Normal","Rápida"],hat:"Color del gorro",lang:"Idioma",ver:"Versión",num:"Pienso un número del 1 al 50",try:"Probar",sc:"Puntos"},
 en:{tabs:["Expressions","Games","Settings"],ex:["Normal","Sleepy","Angry","Sad","Furious","Bored","Dizzy","Happy","Grin","Laugh-cry"],cc:"Claude Code ✨",g:["Riddles","Tic-Tac-Toe","Snake","Number"],hi:"Hi! I'm EZPack R",ok:"Correct!",no:"Wrong",win:"You win!",lose:"I win",draw:"Draw",over:"Game over",up:"Higher",dn:"Lower",again:"Again",auto:"Auto expressions",snd:"Sound",spd:"Snake speed",sp:["Slow","Normal","Fast"],hat:"Hat color",lang:"Language",ver:"Version",num:"I'm thinking of a number from 1 to 50",try:"Try",sc:"Score"},
@@ -128,4 +144,36 @@ if(v==n){r.textContent=t().ok+" ("+k+")";ex(8,t().ok);beep(800)}else{r.textConte
 const games=[riddle,ttt,snake,guess];
 hatc();ui();ex(1,t().hi);
 setInterval(()=>{if(S.auto&&$("#p1").hidden)ex(1+Math.random()*10|0)},6000);
+</script>
+<script>
+const UL={
+es:"EZPack R Updater|Listo|Omitir: lo que ya tiene EZPack R|Novedad actualizada|Cargando|Error|Ya terminó|Advertencia|Buscar actualizaciones|URL de actualización (opcional)|Expresiones|Juegos|Ajustes|Claude Code|Panel del Updater|Pantalla de actualización|Buscando actualizaciones...|Instalada: {a} · Última: {b}|La versión {a} ya está oficialmente actualizada.|El navegador no puede sobrescribir ezpack_r.html: descarga el nuevo o usa ezpack_r_updater.py.|No pude leer la URL: {e}|Terminado: EZPack R v{b}|Cerrar|Descargar ezpack_r.html",
+en:"EZPack R Updater|Ready|Skip: what EZPack R already has|Update: new feature applied|Loading|Error|Finished|Warning|Check for updates|Update URL (optional)|Expressions|Games|Settings|Claude Code|Updater panel|Update screen|Looking for updates...|Installed: {a} · Latest: {b}|Version {a} is officially up to date.|The browser cannot overwrite ezpack_r.html: download the new one or use ezpack_r_updater.py.|Could not read the URL: {e}|Finished: EZPack R v{b}|Close|Download ezpack_r.html",
+pt:"EZPack R Updater|Pronto|Pular: o que o EZPack R já tem|Novidade atualizada|Carregando|Erro|Terminou|Aviso|Procurar atualizações|URL da atualização (opcional)|Expressões|Jogos|Ajustes|Claude Code|Painel do Updater|Tela de atualização|Procurando atualizações...|Instalada: {a} · Última: {b}|A versão {a} já está oficialmente atualizada.|O navegador não pode sobrescrever ezpack_r.html: baixe o novo ou use ezpack_r_updater.py.|Não consegui ler a URL: {e}|Concluído: EZPack R v{b}|Fechar|Baixar ezpack_r.html",
+fr:"EZPack R Updater|Prêt|Ignoré : ce qu'EZPack R a déjà|Nouveauté mise à jour|Chargement|Erreur|Terminé|Avertissement|Rechercher des mises à jour|URL de mise à jour (facultatif)|Expressions|Jeux|Réglages|Claude Code|Panneau Updater|Écran de mise à jour|Recherche de mises à jour...|Installée : {a} · Dernière : {b}|La version {a} est officiellement à jour.|Le navigateur ne peut pas écraser ezpack_r.html : téléchargez le nouveau ou utilisez ezpack_r_updater.py.|Impossible de lire l'URL : {e}|Terminé : EZPack R v{b}|Fermer|Télécharger ezpack_r.html",
+de:"EZPack R Updater|Bereit|Übersprungen: was EZPack R schon hat|Neuheit aktualisiert|Lädt|Fehler|Fertig|Warnung|Nach Updates suchen|Update-URL (optional)|Ausdrücke|Spiele|Einstellungen|Claude Code|Updater-Panel|Update-Bildschirm|Suche nach Updates...|Installiert: {a} · Neueste: {b}|Version {a} ist offiziell aktuell.|Der Browser kann ezpack_r.html nicht überschreiben: lade die neue herunter oder nutze ezpack_r_updater.py.|URL konnte nicht gelesen werden: {e}|Fertig: EZPack R v{b}|Schließen|ezpack_r.html herunterladen"};
+const CD=["R","S","U","L","E","FINISH","123W"],MS=["1.0.0","1.0.0","1.0.0","1.0.0","1.1.0","1.1.0"],XM={L:7,R:1,S:1,U:8,E:4,FINISH:9,"123W":3};
+const u=()=>UL[S.lang].split("|"),sleep=ms=>new Promise(r=>setTimeout(r,ms)),cmp=(a,b)=>{a=a.split(".");b=b.split(".");for(let i=0;i<3;i++){const d=(+a[i]||0)-(+b[i]||0);if(d)return d}return 0};
+let busy=0,newTx="";
+function lg(c,m){const h=`<div class="l${c}"><b>[${c}]</b> ${m}</div>`;["#lg","#ol"].forEach(s=>{const e=$(s);if(e){e.insertAdjacentHTML("beforeend",h);e.scrollTop=e.scrollHeight}})}
+function stt(c,p){$("#ob").textContent=c;$("#ob").className="o"+c;$("#bar").style.width=p+"%";ex(XM[c])}
+function dlNew(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([newTx],{type:"text/html"}));a.download="ezpack_r.html";a.click()}
+async function run(prev){
+ if(busy)return;busy=1;const x=u();$("#lg").innerHTML="";$("#ol").innerHTML="";$("#oa").innerHTML="";$("#ot").textContent=x[0];$("#ov").hidden=false;
+ stt("L",5);lg("L",x[16]);await sleep(700);
+ stt("R",20);lg("R","ezpack_r.html v"+V);await sleep(500);
+ let b=V,ok=1,nw=0;newTx="";
+ if(S.url){stt("L",30);lg("L",S.url);try{const r=await fetch(S.url,{cache:"no-store"});if(!r.ok)throw r.status;const tx=await r.text(),mt=tx.match(/EZPACK_R_VERSION=([\d.]+)/);if(mt){b=mt[1];newTx=tx}}catch(e){ok=0;stt("E",30);lg("E",x[20].replace("{e}",e));await sleep(700)}}
+ lg("R",x[17].replace("{a}",V).replace("{b}",b));await sleep(400);
+ for(let i=0;i<MS.length;i++){const n=cmp(MS[i],prev)>0&&cmp(MS[i],V)<=0;if(n)nw++;stt(n?"U":"S",40+i*8);lg(n?"U":"S",x[10+i]+(n?" v"+MS[i]:""));await sleep(380)}
+ if(newTx&&cmp(b,V)>0){stt("U",92);lg("U","EZPack R v"+b);await sleep(400);stt("123W",95);lg("123W",x[19]);$("#oa").innerHTML=`<button class="go" onclick="dlNew()">${x[23]}</button> `}
+ else if(!nw&&ok){lg("S",x[18].replace("{a}",V))}
+ S.inst=V;sv();await sleep(500);stt("FINISH",100);lg("FINISH",x[21].replace("{b}",V));
+ $("#oa").insertAdjacentHTML("beforeend",`<button class="go" onclick="$('#ov').hidden=true">${x[22]}</button>`);busy=0}
+function renderU(){const x=u();$("#U").innerHTML=`<div class="win"><div class="wt"><span>🤖 ${x[0]}</span><span>v${V}</span></div><div class="wb"><div class="cl lgd">${CD.map((c,i)=>`<div><b class="o${c}">[${c}]</b> ${x[1+i]}</div>`).join("")}</div><input value="${S.url||""}" placeholder="${x[9]}" oninput="S.url=this.value.trim();sv()"><button class="go" onclick="run(V)">${x[8]}</button><div class="cl" id="lg"></div></div></div>`}
+const oldUi=ui;ui=function(){oldUi();renderU()};
+let had=false;try{had=!!localStorage.ezr}catch(e){}
+const prev=S.inst||(had?"1.0.0":V);
+renderU();
+if(cmp(prev,V)<0)setTimeout(()=>run(prev),600);else{S.inst=V;sv()}
 </script></body></html>
