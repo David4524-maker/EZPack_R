@@ -1,8 +1,7 @@
 # EZPack R Updater - busca ezpack_r.html y lo actualiza (Python 3.14 / IDLE)
 import os, re, sys, shutil, locale, urllib.request
 
-# Pon aquí la URL donde publicas la última versión de ezpack_r.html
-UPDATE_URL = "https://TU-SERVIDOR/ezpack_r.html"
+UPDATE_URL = "https://david4524-maker.github.io/EZPack_R"
 NAME = "ezpack_r.html"
 
 M = {
@@ -66,7 +65,7 @@ def main():
     print(m[2].format(p=p))
     with open(p, encoding="utf-8") as f:
         a = version(f.read())
-    if "TU-SERVIDOR" in UPDATE_URL:
+    if "david4524-maker" in UPDATE_URL:
         print(m[8]); return
     try:
         new = urllib.request.urlopen(UPDATE_URL, timeout=20).read().decode("utf-8")
